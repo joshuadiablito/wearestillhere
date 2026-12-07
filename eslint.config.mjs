@@ -6,7 +6,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 const reactFiles = ['src/**/*.js', 'gatsby-browser.js', 'gatsby-ssr.js'];
-const nodeFiles = ['gatsby-config.js', 'gatsby-node.js', 'src/data/**/*.js'];
+const nodeFiles = ['gatsby-config.js', 'gatsby-node.js'];
 
 export default [
   { ignores: ['.cache/', 'public/', 'static/', 'temp/'] },

@@ -72,7 +72,7 @@ export const Menu = styled.ul`
   }
 `;
 
-const linkStyles = `
+export const MenuLink = styled(Link)`
   color: #000;
   font-size: 1.75rem;
   font-weight: bold;
@@ -91,12 +91,4 @@ const linkStyles = `
       text-decoration-color: #7cceb1;
     }
   }
-`;
-
-export const MenuLink = styled(Link)`
-  ${linkStyles}
-`;
-
-export const MenuA = styled.a`
-  ${linkStyles}
 `;

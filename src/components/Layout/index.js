@@ -3,6 +3,7 @@ import { Link, graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
 import CookiePolicy from '~/components/CookiePolicy';
+import { resetConsent } from '~/utils/consent';
 import Navigation from '~/components/Navigation';
 import {
   breakpoints,
@@ -15,11 +16,11 @@ import {
 // Ordered as they appear in the footer.
 const sponsorLinks = {
   'bristol-photo-festival.png': {
-    href: 'http://www.bristolphotofestival.org/',
+    href: 'https://bristolphotofestival.org/',
     title: 'Bristol Photo Festival',
   },
   'brigstow-institute-uob.png': {
-    href: 'http://www.bristol.ac.uk/brigstow/',
+    href: 'https://www.bristol.ac.uk/brigstow/',
     title: 'Brigstow Institute - University of Bristol',
   },
   'aspectus.jpg': {
@@ -27,7 +28,7 @@ const sponsorLinks = {
     title: 'Aspectus',
   },
   'diablito-development.png': {
-    href: 'https://www.diablitodevelopment.com',
+    href: 'https://diablitodevelopment.com/',
     title: 'Diablito Development',
   },
   'scioltio.png': {
@@ -69,6 +70,17 @@ const LogoLink = styled.a`
   padding: 0 12px 12px 0;
 `;
 
+const TextButton = styled.button`
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  padding: 0;
+  text-decoration: underline;
+`;
+
 const FloatRight = styled.div`
   float: right;
 
@@ -91,8 +103,13 @@ const FooterLogo = ({ image, href, title }) => (
 );
 
 const Layout = ({ children }) => {
-  const { social, sponsors } = useStaticQuery(graphql`
+  const { site, social, sponsors } = useStaticQuery(graphql`
     query Layout {
+      site {
+        siteMetadata {
+          buildYear
+        }
+      }
       social: allFile(filter: { relativeDirectory: { eq: "social" } }) {
         nodes {
           base
@@ -146,8 +163,11 @@ const Layout = ({ children }) => {
             </GridRight>
           </TwoColumnGrid>
           <p>
-            &copy; We Are Still Here 2021 |{' '}
-            <Link to="/privacy/">Privacy Policy</Link>
+            &copy; We Are Still Here 2021&ndash;{site.siteMetadata.buildYear} |{' '}
+            <Link to="/privacy/">Privacy Policy</Link> |{' '}
+            <TextButton type="button" onClick={resetConsent}>
+              Cookie settings
+            </TextButton>
           </p>
         </Footer>
       </Wrapper>

@@ -6,7 +6,7 @@ const PrivacyPolicyPage = () => {
     <>
       <div>
         <Title>Privacy Policy</Title>
-        <p>Last updated: September 18, 2021</p>
+        <p>Last updated: December 8, 2026</p>
         <p>
           This Privacy Policy describes Our policies and procedures on the
           collection, use and disclosure of Your information when You use the
@@ -220,8 +220,21 @@ const PrivacyPolicyPage = () => {
             <p>Type: Persistent Cookies</p>
             <p>Administered by: Us</p>
             <p>
-              Purpose: These Cookies identify if users have accepted the use of
-              cookies on the Website.
+              Purpose: These Cookies remember whether You have accepted or
+              declined analytics cookies on the Website.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong>Analytics Cookies</strong>
+            </p>
+            <p>Type: Persistent Cookies</p>
+            <p>Administered by: Google (Google Analytics)</p>
+            <p>
+              Purpose: These Cookies help Us understand how visitors use the
+              Website, such as which pages are viewed, so that We can improve
+              it. They are only set if You click &quot;Accept&quot; on our
+              cookie notice. If You decline, Google Analytics is not loaded.
             </p>
           </li>
           <li>
@@ -243,6 +256,11 @@ const PrivacyPolicyPage = () => {
           For more information about the cookies we use and your choices
           regarding cookies, please visit our Cookies Policy or the Cookies
           section of our Privacy Policy.
+        </p>
+        <p>
+          You can change Your choice at any time by selecting &quot;Cookie
+          settings&quot; at the bottom of any page. If You withdraw consent,
+          Google Analytics is switched off and its cookies are removed.
         </p>
         <h2>Use of Your Personal Data</h2>
         <p>The Company may use Personal Data for the following purposes:</p>

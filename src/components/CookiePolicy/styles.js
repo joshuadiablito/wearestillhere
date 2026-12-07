@@ -1,29 +1,47 @@
 import styled from '@emotion/styled';
 
 export const Container = styled.div`
-  background: rgba(255, 255, 255, 0.9);
-  display: flex;
-  padding: 0;
-  margin: 0 auto;
-  width: 100%;
-  position: fixed;
+  background: rgba(255, 255, 255, 0.95);
   border-top: 2px solid black;
   bottom: 0;
-  z-index: 10;
   font-size: 0.8rem;
+  position: fixed;
+  width: 100%;
+  z-index: 10;
 `;
+
 export const Centred = styled.div`
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  line-height: 1.5;
+  margin: 0 auto;
   max-width: 800px;
-  margin: auto;
   padding: 12px;
-  line-height: 24px;
+
+  p {
+    flex: 1 1 300px;
+    margin: 0;
+  }
+`;
+
+export const Buttons = styled.div`
+  display: flex;
+  gap: 8px;
 `;
 
 export const Button = styled.button`
   background: white;
   border: 2px solid black;
-  font-size: 0.8rem;
-  padding: 4px 8px;
-  margin: -4px 0 0 0;
   cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  padding: 4px 12px;
+
+  &:hover,
+  &:focus-visible {
+    background: #7cceb1;
+  }
 `;

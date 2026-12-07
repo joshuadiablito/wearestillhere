@@ -4,16 +4,20 @@ import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import { Grid, StoryTile, TitleBlock } from './styles';
 
 const StoryTiles = () => {
-  const { allStory } = useStaticQuery(graphql`
+  const { allMarkdownRemark } = useStaticQuery(graphql`
     query StoryTiles {
-      allStory(sort: { order: ASC }) {
+      allMarkdownRemark(sort: { frontmatter: { slug: ASC } }) {
         nodes {
           id
-          slug
-          title
-          mainImage {
-            childImageSharp {
-              gatsbyImageData(width: 300, placeholder: BLURRED)
+          frontmatter {
+            slug
+            title
+            mainImage {
+              image {
+                childImageSharp {
+                  gatsbyImageData(width: 300, placeholder: BLURRED)
+                }
+              }
             }
           }
         }
@@ -23,11 +27,12 @@ const StoryTiles = () => {
 
   return (
     <Grid>
-      {allStory.nodes.map(({ id, slug, title, mainImage }) => (
+      {allMarkdownRemark.nodes.map(({ id, frontmatter }) => (
         <StoryTile key={id}>
-          <Link to={`/story/${slug}/`}>
-            <GatsbyImage image={getImage(mainImage)} alt={title} />
-            <TitleBlock>{title}</TitleBlock>
+          <Link to={`/story/${frontmatter.slug}/`}>
+            {/* The title below names the link, so the image is decorative. */}
+            <GatsbyImage image={getImage(frontmatter.mainImage.image)} alt="" />
+            <TitleBlock>{frontmatter.title}</TitleBlock>
           </Link>
         </StoryTile>
       ))}

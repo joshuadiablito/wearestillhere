@@ -59,7 +59,7 @@ const OurTeamPage = ({ data: { mareike, adrian, martin } }) => {
         establishment of a law that recognises domestic violence as a crime. Her
         work has been exhibited in Europe, Asia and the States and published in
         international media. More information can be found{' '}
-        <a href="http://www.aspect-us.com/" rel="noreferrer" target="_blank">
+        <a href="https://aspect-us.com/" rel="noreferrer" target="_blank">
           on her homepage
         </a>
       </p>
@@ -78,7 +78,7 @@ const OurTeamPage = ({ data: { mareike, adrian, martin } }) => {
         health and sexuality in a development context. More information can be
         found{' '}
         <a
-          href="https://research-information.bris.ac.uk/en/persons/adrian-g-flint"
+          href="https://research-information.bris.ac.uk/en/persons/adrian-g-flint/"
           rel="noreferrer"
           target="_blank"
         >
@@ -107,7 +107,7 @@ const OurTeamPage = ({ data: { mareike, adrian, martin } }) => {
         2020 and how life as an outcast has defined him and inspired his need
         for inclusion. More information can be found{' '}
         <a
-          href="http://www.martinburnswriteractivist.co.uk"
+          href="https://martinburnswriteractivist.co.uk/"
           rel="noreferrer"
           target="_blank"
         >

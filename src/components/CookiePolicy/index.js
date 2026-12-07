@@ -1,44 +1,41 @@
-import { useState, useSyncExternalStore } from 'react';
-import Cookies from 'js-cookie';
+import { useSyncExternalStore } from 'react';
 import { Link } from 'gatsby';
 
-import { Container, Centred, Button } from './styles';
+import { getConsent, setConsent, subscribeToConsent } from '~/utils/consent';
 
-const COOKIE_NAME = 'cookie-policy';
+import { Container, Centred, Buttons, Button } from './styles';
 
-const subscribe = () => () => {};
-const getSnapshot = () => Cookies.get(COOKIE_NAME) === 'true';
-// Cookies can't be read during the static build, so render nothing on the
-// server; the browser then shows the notice if it hasn't been accepted.
-const getServerSnapshot = () => true;
+// Consent can't be read during the static build, so render nothing on the
+// server; the browser then shows the notice if no choice has been made.
+const getServerSnapshot = () => 'pending';
 
 const CookiePolicy = () => {
-  const hasCookie = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
+  const consent = useSyncExternalStore(
+    subscribeToConsent,
+    getConsent,
     getServerSnapshot,
   );
-  const [isAccepted, setAccepted] = useState(false);
 
-  const handleAccept = () => {
-    Cookies.set(COOKIE_NAME, 'true', { expires: 365, sameSite: 'lax' });
-    setAccepted(true);
-  };
-
-  if (hasCookie || isAccepted) {
+  if (consent !== 'unset') {
     return null;
   }
 
   return (
     <Container role="region" aria-label="Cookie notice">
       <Centred>
-        This website uses cookies to improve your experience. For more
-        information read our&nbsp;
-        <Link to="/privacy/">privacy policy</Link>
-        &nbsp;&nbsp;
-        <Button type="button" onClick={handleAccept}>
-          Accept
-        </Button>
+        <p>
+          We&apos;d like to use Google Analytics cookies to understand how
+          people use this site. They&apos;re only set if you accept. Read our{' '}
+          <Link to="/privacy/">privacy policy</Link> for details.
+        </p>
+        <Buttons>
+          <Button type="button" onClick={() => setConsent(true)}>
+            Accept
+          </Button>
+          <Button type="button" onClick={() => setConsent(false)}>
+            Decline
+          </Button>
+        </Buttons>
       </Centred>
     </Container>
   );

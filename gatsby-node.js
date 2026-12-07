@@ -1,5 +1,4 @@
 const path = require('path');
-const stories = require('./src/data/stories');
 
 exports.onCreateWebpackConfig = ({ actions }) => {
   actions.setWebpackConfig({
@@ -9,46 +8,40 @@ exports.onCreateWebpackConfig = ({ actions }) => {
   });
 };
 
+// Stories live in content/stories/*.md. Images are referenced by filename
+// and linked to the matching file in src/images.
 exports.createSchemaCustomization = ({ actions }) => {
   actions.createTypes(`
-    type Story implements Node @dontInfer {
-      order: Int!
+    type MarkdownRemark implements Node {
+      frontmatter: StoryFrontmatter!
+    }
+
+    type StoryFrontmatter {
       title: String!
       slug: String!
-      audioFile: String
-      shortDescription: String
-      transcript: String!
-      mainImage: File! @link(by: "base", from: "mainImageName")
-      images: [File!]! @link(by: "base", from: "imageNames")
+      audio: String
+      mainImage: StoryImage!
+      images: [StoryImage!]!
+    }
+
+    type StoryImage {
+      src: String!
+      alt: String!
+      image: File! @link(by: "base", from: "src")
     }
   `);
-};
-
-exports.sourceNodes = ({ actions, createNodeId, createContentDigest }) => {
-  stories.forEach(({ mainImage, images, ...story }, order) => {
-    const data = {
-      ...story,
-      order,
-      mainImageName: mainImage,
-      // Gallery images are displayed in filename order.
-      imageNames: [...images].sort(),
-    };
-
-    actions.createNode({
-      ...data,
-      id: createNodeId(`story-${story.slug}`),
-      internal: { type: 'Story', contentDigest: createContentDigest(data) },
-    });
-  });
 };
 
 exports.createPages = async ({ graphql, actions, reporter }) => {
   const { data, errors } = await graphql(`
     {
-      allStory {
+      allMarkdownRemark(sort: { frontmatter: { slug: ASC } }) {
         nodes {
           id
-          slug
+          frontmatter {
+            title
+            slug
+          }
         }
       }
     }
@@ -60,12 +53,21 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   }
 
   const component = path.resolve('./src/templates/story.js');
+  const stories = data.allMarkdownRemark.nodes;
+  const toLink = (node) =>
+    node
+      ? { title: node.frontmatter.title, slug: node.frontmatter.slug }
+      : null;
 
-  data.allStory.nodes.forEach(({ id, slug }) => {
+  stories.forEach((node, index) => {
     actions.createPage({
-      path: `/story/${slug}/`,
+      path: `/story/${node.frontmatter.slug}/`,
       component,
-      context: { id },
+      context: {
+        id: node.id,
+        previous: toLink(stories[index - 1]),
+        next: toLink(stories[index + 1]),
+      },
     });
   });
 };

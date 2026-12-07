@@ -28,16 +28,16 @@
     "@emotion/styled": "^11.14.1",
     "@fontsource/arimo": "^5.3.1",
     "gatsby": "^5.16.1",
-    "gatsby-plugin-google-gtag": "^5.16.0",
     "gatsby-plugin-image": "^3.16.0",
     "gatsby-plugin-manifest": "^5.16.0",
     "gatsby-plugin-sharp": "^5.16.0",
+    "gatsby-plugin-sitemap": "^6.16.0",
     "gatsby-source-filesystem": "^5.16.0",
+    "gatsby-transformer-remark": "^6.16.0",
     "gatsby-transformer-sharp": "^5.16.0",
     "js-cookie": "^3.0.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-h5-audio-player": "^3.10.2",
     "react-image-gallery": "^2.1.2"
   },
   "devDependencies": {

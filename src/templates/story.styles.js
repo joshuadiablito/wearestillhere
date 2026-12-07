@@ -2,18 +2,15 @@ import styled from '@emotion/styled';
 
 export const StoryTitle = styled.h2`
   font-size: 1.5rem;
-  margin: 12px 0;
-  overflow-wrap: break-word;
-  font-family: 'Helvetica', sans-serif;
   font-weight: 400;
   line-height: 1.4;
+  margin: 24px 0 12px;
+  overflow-wrap: break-word;
 `;
 
-export const StoryDescription = styled.div`
-  font-family: 'Helvetica', sans-serif;
-  font-weight: 300;
-  max-height: 400px;
-  overflow-y: auto;
+export const Transcript = styled.div`
+  line-height: 1.6;
+  max-width: 70ch;
 `;
 
 export const Breadcrumbs = styled.nav`
@@ -26,5 +23,26 @@ export const Breadcrumbs = styled.nav`
     &:hover {
       border-bottom: 1px solid black;
     }
+  }
+`;
+
+export const StoryNav = styled.nav`
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  a[rel='next'] {
+    margin-left: auto;
   }
 `;

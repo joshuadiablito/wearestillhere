@@ -26,7 +26,7 @@ export const StoryTile = styled.div`
 
 export const TitleBlock = styled.span`
   display: block;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1rem;
   text-align: center;
   width: 100%;

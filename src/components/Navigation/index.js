@@ -7,7 +7,7 @@ import BurgerMenu from '../BurgerMenu';
 
 import { breakpoints } from '~/utils/styles';
 
-import { Container, Menu, MenuLink, MenuA } from './styles';
+import { Container, Menu, MenuLink } from './styles';
 
 const MENU_ID = 'site-menu';
 
@@ -16,10 +16,6 @@ const links = [
   { to: '/our-intention/', label: 'Our Intention' },
   { to: '/our-team/', label: 'Our Team' },
   { to: '/our-participants/', label: 'Our Participants' },
-  {
-    href: 'http://www.bristolphotofestival.org/we-are-still-here/',
-    label: 'Our Exhibition',
-  },
   { to: '/our-details/', label: 'Our Details' },
 ];
 
@@ -78,22 +74,11 @@ const Navigation = () => {
         controls={MENU_ID}
       />
       <Menu id={MENU_ID} isMenuOpen={isMenuOpen}>
-        {links.map(({ to, href, label }) => (
-          <li key={label}>
-            {to ? (
-              <MenuLink to={to} activeClassName="active" onClick={closeMenu}>
-                {label}
-              </MenuLink>
-            ) : (
-              <MenuA
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMenu}
-              >
-                {label}
-              </MenuA>
-            )}
+        {links.map(({ to, label }) => (
+          <li key={to}>
+            <MenuLink to={to} activeClassName="active" onClick={closeMenu}>
+              {label}
+            </MenuLink>
           </li>
         ))}
       </Menu>

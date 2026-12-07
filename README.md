@@ -32,22 +32,43 @@ The site runs at http://localhost:8000.
 ## Project structure
 
 ```
+content/
+  stories/      One Markdown file per story (details, photos, transcript)
+  drafts/       Stories not yet published (not built)
 src/
   components/   Shared UI (Layout, Navigation, Seo, …)
-  data/         Story list and interview transcripts
   hooks/        React hooks
   images/       Source images, processed by gatsby-plugin-image
   pages/        File-based routes
   templates/    Story page template (one page per story)
-  utils/        Shared styles
-static/         Copied as-is to the site root (audio, og image)
+  utils/        Shared styles, analytics and cookie consent
+static/         Copied as-is to the site root (audio, robots.txt, og image)
 ```
 
 ### Adding a story
 
-1. Add the main photo to `src/images/` and the gallery photos to `src/images/<name>/`. Every filename must be unique across `src/images`.
+1. Add the main photo to `src/images/` and the gallery photos to `src/images/<name>/`. Every filename must be unique across `src/images`. Keep photos under about 2,500px on the longest side; the site never shows them larger.
 2. Add the audio to `static/audio/<name>.mp3`.
-3. Add the transcript to `src/data/transcripts/<name>.js`.
-4. Add an entry to `src/data/stories.js`.
+3. Create `content/stories/<name>.md`:
 
-Each story becomes a `Story` GraphQL node (see `gatsby-node.js`) and gets a page at `/story/<slug>/`.
+   ```md
+   ---
+   title: Alan
+   slug: alan
+   audio: /audio/alan.mp3
+   mainImage:
+     src: alan.jpg
+     alt: Alan smiling in his greenhouse
+   images:
+     - src: photo-12.jpg
+       alt: Alan in a Superman costume in front of pink curtains
+   ---
+
+   The transcript goes here. Separate paragraphs with a blank line.
+   ```
+
+The story gets a page at `/story/<slug>/` and a tile on the home page. Stories are ordered by slug. Describe each photo in `alt` for people using screen readers.
+
+## Analytics and cookies
+
+Google Analytics (GA4) is only loaded after a visitor accepts the cookie notice. The choice is stored in the `cookie-policy` cookie, and visitors can change it with "Cookie settings" in the footer. See `src/utils/consent.js` and `src/utils/analytics.js`.
