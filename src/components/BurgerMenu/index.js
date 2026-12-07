@@ -1,6 +1,3 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-
 import {
   BurgerMenuFirstLine,
   BurgerMenuLine,
@@ -8,19 +5,18 @@ import {
   BurgerMenuButton,
 } from './styles';
 
-const BurgerMenu = ({ onClick, isMenuOpen }) => {
-  return (
-    <BurgerMenuButton onClick={onClick}>
-      <BurgerMenuFirstLine isMenuOpen={isMenuOpen} />
-      <BurgerMenuLine isMenuOpen={isMenuOpen} />
-      <BurgerMenuLastLine isMenuOpen={isMenuOpen} />
-    </BurgerMenuButton>
-  );
-};
-
-BurgerMenu.propTypes = {
-  onClick: PropTypes.func.isRequired,
-  isMenuOpen: PropTypes.bool.isRequired,
-};
+const BurgerMenu = ({ onClick, isMenuOpen, controls }) => (
+  <BurgerMenuButton
+    type="button"
+    onClick={onClick}
+    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+    aria-expanded={isMenuOpen}
+    aria-controls={controls}
+  >
+    <BurgerMenuFirstLine isMenuOpen={isMenuOpen} />
+    <BurgerMenuLine isMenuOpen={isMenuOpen} />
+    <BurgerMenuLastLine isMenuOpen={isMenuOpen} />
+  </BurgerMenuButton>
+);
 
 export default BurgerMenu;

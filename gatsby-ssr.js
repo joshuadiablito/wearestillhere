@@ -1,7 +1,7 @@
-/**
- * Implement Gatsby's SSR (Server Side Rendering) APIs in this file.
- *
- * See: https://www.gatsbyjs.org/docs/ssr-apis/
- */
+import Layout from './src/components/Layout';
 
-// You can delete this file if you're not using it
+export const onRenderBody = ({ setHtmlAttributes }) => {
+  setHtmlAttributes({ lang: 'en' });
+};
+
+export const wrapPageElement = ({ element }) => <Layout>{element}</Layout>;

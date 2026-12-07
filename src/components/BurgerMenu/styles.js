@@ -6,8 +6,13 @@ export const BurgerMenuButton = styled.button`
   position: fixed;
   right: 12px;
   top: 28px;
-  outline: none;
+  cursor: pointer;
   z-index: 6;
+
+  &:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 4px;
+  }
 `;
 export const BurgerMenuLine = styled.span`
   display: block;
@@ -19,8 +24,10 @@ export const BurgerMenuLine = styled.span`
   border-radius: 3px;
   z-index: 1;
   transform-origin: 4px 0px;
-  transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1),
-    background 0.5s cubic-bezier(0.77, 0.2, 0.05, 1), opacity 0.55s ease;
+  transition:
+    transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1),
+    background 0.5s cubic-bezier(0.77, 0.2, 0.05, 1),
+    opacity 0.55s ease;
   ${({ isMenuOpen }) =>
     isMenuOpen &&
     `opacity: 0;

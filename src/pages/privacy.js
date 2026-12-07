@@ -1,15 +1,9 @@
-import React, { Fragment } from 'react';
-
 import { Title } from '~/utils/styles';
-import SEO from '~/components/seo';
+import Seo from '~/components/Seo';
 
 const PrivacyPolicyPage = () => {
   return (
-    <Fragment>
-      <SEO
-        title="Privacy Policy"
-        keywords={['photography', 'exhibition', 'HIV', 'Bristol']}
-      />
+    <>
       <div>
         <Title>Privacy Policy</Title>
         <p>Last updated: September 18, 2021</p>
@@ -497,8 +491,12 @@ const PrivacyPolicyPage = () => {
           </li>
         </ul>
       </div>
-    </Fragment>
+    </>
   );
 };
 
 export default PrivacyPolicyPage;
+
+export const Head = ({ location }) => (
+  <Seo title="Privacy Policy" pathname={location.pathname} />
+);

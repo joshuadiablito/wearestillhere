@@ -1,9 +1,9 @@
-import React, { Fragment } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
 import styled from '@emotion/styled';
-import Image from 'gatsby-image';
+import { graphql } from 'gatsby';
+import { GatsbyImage, getImage } from 'gatsby-plugin-image';
+
+import Seo from '~/components/Seo';
 import { breakpoints, Title } from '~/utils/styles';
-import SEO from '~/components/seo';
 
 const Left = styled.div`
   float: left;
@@ -29,55 +29,17 @@ const Caption = styled.span`
   font-size: 0.7rem;
   display: block;
 `;
-const OurTeamPage = () => {
-  const {
-    team: { nodes: team },
-  } = useStaticQuery(graphql`
-    query TeamQuery {
-      team: allFile(filter: { relativeDirectory: { eq: "team" } }) {
-        nodes {
-          id
-          childImageSharp {
-            width: fixed(width: 300) {
-              ...GatsbyImageSharpFixed
-              originalName
-            }
-            height: fixed(height: 300) {
-              ...GatsbyImageSharpFixed
-              originalName
-            }
-          }
-        }
-      }
-    }
-  `);
-  const [martin] = team.filter(
-    ({ childImageSharp: { width } }) => width.originalName === 'martin-team.jpg'
-  );
-
-  const [mareike] = team.filter(
-    ({ childImageSharp: { width } }) => width.originalName === 'mareike.jpg'
-  );
-
-  const [adrian] = team.filter(
-    ({ childImageSharp: { width } }) => width.originalName === 'adrian.jpg'
-  );
-
+const OurTeamPage = ({ data: { mareike, adrian, martin } }) => {
   return (
-    <Fragment>
-      <SEO
-        title="Our Team"
-        keywords={['photography', 'exhibition', 'HIV', 'Bristol']}
-        ogImage={mareike.childImageSharp.width.src}
-      />
+    <>
       <Title>Our Team</Title>
       <p>
         What unites us as a team is our interest in storytelling and the
         construction and power of narratives.
       </p>
       <Right>
-        <Image
-          fixed={mareike.childImageSharp.width}
+        <GatsbyImage
+          image={getImage(mareike)}
           alt="Mareike Günsche - Copyright Claudia Leisinger"
           title="Mareike Günsche - Copyright Claudia Leisinger"
         />
@@ -102,7 +64,7 @@ const OurTeamPage = () => {
         </a>
       </p>
       <Left>
-        <Image fixed={adrian.childImageSharp.height} alt="Adrian Flint" />
+        <GatsbyImage image={getImage(adrian)} alt="Adrian Flint" />
         <Caption>Adrian Flint</Caption>
       </Left>
       <p>
@@ -124,7 +86,7 @@ const OurTeamPage = () => {
         </a>
       </p>
       <Right>
-        <Image fixed={martin.childImageSharp.width} alt="Martin Burns" />
+        <GatsbyImage image={getImage(martin)} alt="Martin Burns" />
         <Caption>Martin Burns</Caption>
       </Right>
       <p>
@@ -153,8 +115,39 @@ const OurTeamPage = () => {
         </a>
       </p>
       <div style={{ clear: 'both' }} />
-    </Fragment>
+    </>
   );
 };
 
 export default OurTeamPage;
+
+export const Head = ({ data: { mareike }, location }) => (
+  <Seo
+    title="Our Team"
+    image={mareike.childImageSharp.og.src}
+    pathname={location.pathname}
+  />
+);
+
+export const query = graphql`
+  query Team {
+    mareike: file(relativePath: { eq: "team/mareike.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(width: 300, layout: FIXED, placeholder: BLURRED)
+        og: resize(width: 1200) {
+          src
+        }
+      }
+    }
+    adrian: file(relativePath: { eq: "team/adrian.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(height: 300, layout: FIXED, placeholder: BLURRED)
+      }
+    }
+    martin: file(relativePath: { eq: "team/martin-team.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(width: 300, layout: FIXED, placeholder: BLURRED)
+      }
+    }
+  }
+`;

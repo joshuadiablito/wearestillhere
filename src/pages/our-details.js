@@ -1,40 +1,12 @@
-import React, { Fragment } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
-import Image from 'gatsby-image';
-import styled from '@emotion/styled';
+import { graphql } from 'gatsby';
+import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
-import { Title } from '~/utils/styles';
-import SEO from '~/components/seo';
+import Seo from '~/components/Seo';
+import { ImageContainer, Title } from '~/utils/styles';
 
-const ImageContainer = styled.div`
-  max-width: 400px;
-`;
-const OurDetailsPage = () => {
-  const {
-    allImageSharp: { nodes },
-  } = useStaticQuery(graphql`
-    query DetailsImageQuery {
-      allImageSharp(
-        filter: { fluid: { originalName: { eq: "our-details.jpg" } } }
-      ) {
-        nodes {
-          fluid(maxWidth: 400) {
-            ...GatsbyImageSharpFluid
-            originalName
-          }
-        }
-      }
-    }
-  `);
-  const [page] = nodes;
-
+const OurDetailsPage = ({ data: { file } }) => {
   return (
-    <Fragment>
-      <SEO
-        title="Our Details"
-        keywords={['photography', 'exhibition', 'HIV', 'Bristol']}
-        ogImage={page.fluid.src}
-      />
+    <>
       <Title>Our Details</Title>
       <p>
         Please get in touch with us if you have any questions. Also please reach
@@ -71,10 +43,31 @@ const OurDetailsPage = () => {
         </a>
       </p>
       <ImageContainer>
-        <Image fluid={page.fluid} alt="Our Details" />
+        <GatsbyImage image={getImage(file)} alt="Our Details" />
       </ImageContainer>
-    </Fragment>
+    </>
   );
 };
 
 export default OurDetailsPage;
+
+export const Head = ({ data: { file }, location }) => (
+  <Seo
+    title="Our Details"
+    image={file.childImageSharp.og.src}
+    pathname={location.pathname}
+  />
+);
+
+export const query = graphql`
+  query DetailsImageQuery {
+    file(relativePath: { eq: "pages/our-details.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(width: 400, placeholder: BLURRED)
+        og: resize(width: 1200) {
+          src
+        }
+      }
+    }
+  }
+`;

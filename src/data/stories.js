@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const alanTranscript = require('./transcripts/alan');
 const andyTranscript = require('./transcripts/andy');
 const anitaTranscript = require('./transcripts/anita');
@@ -22,13 +21,10 @@ const stephenTranscript = require('./transcripts/stephen');
 const timTranscript = require('./transcripts/tim');
 const veriteeBarryTranscript = require('./transcripts/veritee-barry');
 
-/* eslint-enable no-undef */
-
 const stories = [
   {
-    id: '234sdf',
     title: 'Alan',
-    href: 'alan',
+    slug: 'alan',
     mainImage: 'alan.jpg',
     images: [
       'photo-8.jpg',
@@ -37,14 +33,13 @@ const stories = [
       'photo-20.jpg',
       'photo-32.jpg',
     ],
-    audioFile: '/static/audio/alan.mp3',
+    audioFile: '/audio/alan.mp3',
     shortDescription: "Alan's photos",
-    longStory: alanTranscript,
+    transcript: alanTranscript,
   },
   {
-    id: 'fgsdf43',
     title: 'Andy',
-    href: 'andy',
+    slug: 'andy',
     mainImage: 'andy.jpg',
     images: [
       'photo-25.jpg',
@@ -53,14 +48,13 @@ const stories = [
       'photo-29.jpg',
       'photo-30.jpg',
     ],
-    audioFile: '/static/audio/andy.mp3',
+    audioFile: '/audio/andy.mp3',
     shortDescription: "Andy's photos",
-    longStory: andyTranscript,
+    transcript: andyTranscript,
   },
   {
-    id: 'xcbxcv32',
     title: 'Anita',
-    href: 'anita',
+    slug: 'anita',
     mainImage: 'anita.jpg',
     images: [
       'photo-48.jpg',
@@ -69,14 +63,13 @@ const stories = [
       'photo-51.jpg',
       'photo-52.jpg',
     ],
-    audioFile: '/static/audio/anita.mp3',
+    audioFile: '/audio/anita.mp3',
     shortDescription: "Anita's photos",
-    longStory: anitaTranscript,
+    transcript: anitaTranscript,
   },
   {
-    id: 'lkj@£2',
     title: 'Ashley',
-    href: 'ashley',
+    slug: 'ashley',
     mainImage: 'ashley.jpg',
     images: [
       'photo-999.jpg',
@@ -86,14 +79,13 @@ const stories = [
       'photo-94.jpg',
       'photo-95.jpg',
     ],
-    audioFile: '/static/audio/ashley.mp3',
+    audioFile: '/audio/ashley.mp3',
     shortDescription: "Ashley's photos",
-    longStory: ashleyTranscript,
+    transcript: ashleyTranscript,
   },
   {
-    id: 'vsxcx33',
     title: 'Becky',
-    href: 'becky',
+    slug: 'becky',
     mainImage: 'becky.jpg',
     images: [
       'photo-82.jpg',
@@ -102,14 +94,13 @@ const stories = [
       'photo-85.jpg',
       'photo-106.jpg',
     ],
-    audioFile: '/static/audio/becky.mp3',
+    audioFile: '/audio/becky.mp3',
     shortDescription: "Becky's photos",
-    longStory: beckyTranscript,
+    transcript: beckyTranscript,
   },
   {
-    id: 'iou234',
     title: 'Emily',
-    href: 'emily',
+    slug: 'emily',
     mainImage: 'emily.jpg',
     images: [
       'photo-107.jpg',
@@ -118,14 +109,13 @@ const stories = [
       'photo-110.jpg',
       'photo-111.jpg',
     ],
-    audioFile: '/static/audio/emily.mp3',
+    audioFile: '/audio/emily.mp3',
     shortDescription: "Emily's photos",
-    longStory: emilyTranscript,
+    transcript: emilyTranscript,
   },
   {
-    id: '1as4r2',
     title: 'Florence',
-    href: 'florence',
+    slug: 'florence',
     mainImage: 'florence.jpg',
     images: [
       'photo-9.jpg',
@@ -134,24 +124,22 @@ const stories = [
       'photo-18.jpg',
       'photo-112.jpg',
     ],
-    audioFile: '/static/audio/florence.mp3',
+    audioFile: '/audio/florence.mp3',
     shortDescription: "Florence's photos",
-    longStory: florenceTranscript,
+    transcript: florenceTranscript,
   },
   {
-    id: '121sdf',
     title: 'Harun',
-    href: 'harun',
+    slug: 'harun',
     mainImage: 'harun.jpg',
     images: ['photo-42.jpg', 'photo-44.jpg', 'photo-45.jpg', 'photo-57.jpg'],
-    audioFile: '/static/audio/harun.mp3',
+    audioFile: '/audio/harun.mp3',
     shortDescription: "Harun's photos",
-    longStory: harunTranscript,
+    transcript: harunTranscript,
   },
   {
-    id: 'sdfpol1',
     title: 'Jide',
-    href: 'jide',
+    slug: 'jide',
     mainImage: 'jide.jpg',
     images: [
       'photo-6.jpg',
@@ -160,14 +148,13 @@ const stories = [
       'photo-22.jpg',
       'photo-23.jpg',
     ],
-    audioFile: '/static/audio/jide.mp3',
+    audioFile: '/audio/jide.mp3',
     shortDescription: "Jide's photos",
-    longStory: jideTranscript,
+    transcript: jideTranscript,
   },
   {
-    id: 'lnl23jdf',
     title: 'John',
-    href: 'john',
+    slug: 'john',
     mainImage: 'john.jpg',
     images: [
       'photo-38.jpg',
@@ -176,14 +163,13 @@ const stories = [
       'photo-390.jpg',
       'photo-40.jpg',
     ],
-    audioFile: '/static/audio/john.mp3',
+    audioFile: '/audio/john.mp3',
     shortDescription: "John's photos",
-    longStory: johnTranscript,
+    transcript: johnTranscript,
   },
   {
-    id: '24mlnk',
     title: 'Jonathan',
-    href: 'jonathan',
+    slug: 'jonathan',
     mainImage: 'jonathan.jpg',
     images: [
       'photo-1.jpg',
@@ -192,14 +178,13 @@ const stories = [
       'photo-17.jpg',
       'photo-98.jpg',
     ],
-    audioFile: '/static/audio/jonathan.mp3',
+    audioFile: '/audio/jonathan.mp3',
     shortDescription: "Jonathan's photos",
-    longStory: jonathanTranscript,
+    transcript: jonathanTranscript,
   },
   {
-    id: 'opipo123',
     title: 'José',
-    href: 'jose',
+    slug: 'jose',
     mainImage: 'jose.jpg',
     images: [
       'photo-55.jpg',
@@ -208,14 +193,13 @@ const stories = [
       'photo-75.jpg',
       'photo-77.jpg',
     ],
-    audioFile: '/static/audio/jose.mp3',
+    audioFile: '/audio/jose.mp3',
     shortDescription: "Jose's photos",
-    longStory: joseTranscript,
+    transcript: joseTranscript,
   },
   {
-    id: 'po123dsa',
     title: 'Josh',
-    href: 'josh',
+    slug: 'josh',
     mainImage: 'josh.jpg',
     images: [
       'photo-35.jpg',
@@ -224,14 +208,13 @@ const stories = [
       'photo-64.jpg',
       'photo-68.jpg',
     ],
-    audioFile: '/static/audio/josh.mp3',
+    audioFile: '/audio/josh.mp3',
     shortDescription: "Josh's photos",
-    longStory: joshTranscript,
+    transcript: joshTranscript,
   },
   {
-    id: 'joshdsasdfa',
     title: 'Joshua',
-    href: 'joshua',
+    slug: 'joshua',
     mainImage: 'joshua.jpg',
     images: [
       'photo-27.jpg',
@@ -240,14 +223,13 @@ const stories = [
       'photo-81.jpg',
       'photo-105.jpg',
     ],
-    audioFile: '/static/audio/joshua.mp3',
+    audioFile: '/audio/joshua.mp3',
     shortDescription: "Joshua's photos",
-    longStory: joshuaTranscript,
+    transcript: joshuaTranscript,
   },
   {
-    id: 'msdfrew',
     title: 'Martin',
-    href: 'martin',
+    slug: 'martin',
     mainImage: 'martin.jpg',
     images: [
       'photo-100.jpg',
@@ -256,14 +238,13 @@ const stories = [
       'photo-103.jpg',
       'photo-104.jpg',
     ],
-    audioFile: '/static/audio/martin.mp3',
+    audioFile: '/audio/martin.mp3',
     shortDescription: "Martin's photos",
-    longStory: martinTranscript,
+    transcript: martinTranscript,
   },
   {
-    id: 'mie9sdxc',
     title: 'Michal',
-    href: 'michal',
+    slug: 'michal',
     mainImage: 'michal.jpg',
     images: [
       'photo-2.jpg',
@@ -274,12 +255,11 @@ const stories = [
     ],
     audioFile: '',
     shortDescription: "Michal's photos",
-    longStory: michalTranscript,
+    transcript: michalTranscript,
   },
   {
-    id: 'phisdf32w',
     title: 'Philip',
-    href: 'philip',
+    slug: 'philip',
     mainImage: 'philip.jpg',
     images: [
       'photo-31.jpg',
@@ -288,14 +268,13 @@ const stories = [
       'photo-56.jpg',
       'photo-59.jpg',
     ],
-    audioFile: '/static/audio/philip.mp3',
+    audioFile: '/audio/philip.mp3',
     shortDescription: "Philip's photos",
-    longStory: philipTranscript,
+    transcript: philipTranscript,
   },
   {
-    id: 'rah3e21rdfs',
     title: 'Rahim',
-    href: 'rahim',
+    slug: 'rahim',
     mainImage: 'rahim.jpg',
     images: [
       'photo-86.jpg',
@@ -304,14 +283,13 @@ const stories = [
       'photo-89.jpg',
       'photo-90.jpg',
     ],
-    audioFile: '/static/audio/rahim.mp3',
+    audioFile: '/audio/rahim.mp3',
     shortDescription: "Rahim's photos",
-    longStory: rahimTranscript,
+    transcript: rahimTranscript,
   },
   {
-    id: 's89df9',
     title: 'Stephen',
-    href: 'stephen',
+    slug: 'stephen',
     mainImage: 'stephen.jpg',
     images: [
       'photo-67.jpg',
@@ -320,14 +298,13 @@ const stories = [
       'photo-72.jpg',
       'photo-73.jpg',
     ],
-    audioFile: '/static/audio/stephen.mp3',
+    audioFile: '/audio/stephen.mp3',
     shortDescription: "Stephen's photos",
-    longStory: stephenTranscript,
+    transcript: stephenTranscript,
   },
   {
-    id: 'tim213123',
     title: 'Tim',
-    href: 'tim',
+    slug: 'tim',
     mainImage: 'tim.jpg',
     images: [
       'photo-24.jpg',
@@ -336,14 +313,13 @@ const stories = [
       'photo-61.jpg',
       'photo-79.jpg',
     ],
-    audioFile: '/static/audio/tim.mp3',
+    audioFile: '/audio/tim.mp3',
     shortDescription: "Tim's photos",
-    longStory: timTranscript,
+    transcript: timTranscript,
   },
   {
-    id: 'verbar213sdf',
     title: 'Veritee and Barry',
-    href: 'veritee-and-barry',
+    slug: 'veritee-and-barry',
     mainImage: 'veritee-and-barry.jpg',
     images: [
       'photo-53.jpg',
@@ -352,11 +328,10 @@ const stories = [
       'photo-80.jpg',
       'photo-99.jpg',
     ],
-    audioFile: '/static/audio/veritee-barry.mp3',
+    audioFile: '/audio/veritee-barry.mp3',
     shortDescription: "Veritee and Barry's photos",
-    longStory: veriteeBarryTranscript,
+    transcript: veriteeBarryTranscript,
   },
 ];
 
-// eslint-disable-next-line no-undef
 module.exports = stories;

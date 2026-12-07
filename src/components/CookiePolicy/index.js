@@ -1,29 +1,44 @@
-import React, { useCallback, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Cookies from 'js-cookie';
 import { Link } from 'gatsby';
 
 import { Container, Centred, Button } from './styles';
 
-const CookiePolicy = () => {
-  const [isVisible, setVisible] = useState(true);
-  const handleClick = useCallback(() => {
-    Cookies.set('cookie-policy', 'true');
-    setVisible(false);
-  }, []);
+const COOKIE_NAME = 'cookie-policy';
 
-  if (!isVisible) {
+const subscribe = () => () => {};
+const getSnapshot = () => Cookies.get(COOKIE_NAME) === 'true';
+// Cookies can't be read during the static build, so render nothing on the
+// server; the browser then shows the notice if it hasn't been accepted.
+const getServerSnapshot = () => true;
+
+const CookiePolicy = () => {
+  const hasCookie = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
+  const [isAccepted, setAccepted] = useState(false);
+
+  const handleAccept = () => {
+    Cookies.set(COOKIE_NAME, 'true', { expires: 365, sameSite: 'lax' });
+    setAccepted(true);
+  };
+
+  if (hasCookie || isAccepted) {
     return null;
   }
 
   return (
-    <Container>
+    <Container role="region" aria-label="Cookie notice">
       <Centred>
         This website uses cookies to improve your experience. For more
         information read our&nbsp;
-        <Link to="/privacy" target="_blank">
-          privacy policy
-        </Link>
-        &nbsp;&nbsp;<Button onClick={handleClick}>Accept</Button>
+        <Link to="/privacy/">privacy policy</Link>
+        &nbsp;&nbsp;
+        <Button type="button" onClick={handleAccept}>
+          Accept
+        </Button>
       </Centred>
     </Container>
   );
