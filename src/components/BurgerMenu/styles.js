@@ -1,5 +1,7 @@
 import styled from '@emotion/styled';
 
+import { breakpoints } from '../../utils/styles';
+
 export const BurgerMenuButton = styled.button`
   border: 0;
   background: none;
@@ -12,6 +14,10 @@ export const BurgerMenuButton = styled.button`
   &:focus-visible {
     outline: 2px solid #000;
     outline-offset: 4px;
+  }
+
+  @media (min-width: ${breakpoints.m}px) {
+    display: none;
   }
 `;
 export const BurgerMenuLine = styled.span`

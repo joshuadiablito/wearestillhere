@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Global, css } from '@emotion/react';
 import { Link, graphql, useStaticQuery } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
 import BurgerMenu from '../BurgerMenu';
 
-import { Container, MenuLink, MenuOverlay, MenuA } from './styles';
+import { breakpoints } from '~/utils/styles';
+
+import { Container, Menu, MenuLink, MenuA } from './styles';
 
 const MENU_ID = 'site-menu';
 
@@ -34,8 +37,31 @@ const Navigation = () => {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
+
   return (
-    <Container as="nav" aria-label="Main">
+    <Container aria-label="Main">
+      {isMenuOpen && (
+        // Stop the page scrolling behind the full-screen mobile menu.
+        <Global
+          styles={css`
+            @media (max-width: ${breakpoints.m - 1}px) {
+              body {
+                overflow: hidden;
+              }
+            }
+          `}
+        />
+      )}
       <Link
         to="/"
         title="We Are Still Here - Photography Exhibition in Bristol, UK"
@@ -51,7 +77,7 @@ const Navigation = () => {
         isMenuOpen={isMenuOpen}
         controls={MENU_ID}
       />
-      <MenuOverlay id={MENU_ID} isMenuOpen={isMenuOpen} inert={!isMenuOpen}>
+      <Menu id={MENU_ID} isMenuOpen={isMenuOpen}>
         {links.map(({ to, href, label }) => (
           <li key={label}>
             {to ? (
@@ -70,7 +96,7 @@ const Navigation = () => {
             )}
           </li>
         ))}
-      </MenuOverlay>
+      </Menu>
     </Container>
   );
 };
