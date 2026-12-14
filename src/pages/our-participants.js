@@ -1,40 +1,12 @@
-import React, { Fragment } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
-import Image from 'gatsby-image';
-import styled from '@emotion/styled';
+import { graphql } from 'gatsby';
+import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
-import { Title } from '~/utils/styles';
-import SEO from '~/components/seo';
+import Seo from '~/components/Seo';
+import { ImageContainer, Title } from '~/utils/styles';
 
-const ImageContainer = styled.div`
-  max-width: 400px;
-`;
-const OurParticipantsPage = () => {
-  const {
-    allImageSharp: { nodes },
-  } = useStaticQuery(graphql`
-    query ParticipantsImageQuery {
-      allImageSharp(
-        filter: { fluid: { originalName: { eq: "our-participants.jpg" } } }
-      ) {
-        nodes {
-          fluid(maxWidth: 400) {
-            ...GatsbyImageSharpFluid
-            originalName
-          }
-        }
-      }
-    }
-  `);
-  const [page] = nodes;
-
+const OurParticipantsPage = ({ data: { file } }) => {
   return (
-    <Fragment>
-      <SEO
-        title="Our Participants"
-        keywords={['photography', 'exhibition', 'HIV', 'Bristol']}
-        ogImage={page.fluid.src}
-      />
+    <>
       <Title>Our Participants</Title>
       <p>
         &lsquo;We Are Still Here&rsquo; is a project that cannot live without
@@ -47,10 +19,31 @@ const OurParticipantsPage = () => {
         navigate.
       </p>
       <ImageContainer>
-        <Image fluid={page.fluid} alt="Our Participants" />
+        <GatsbyImage image={getImage(file)} alt="Our Participants" />
       </ImageContainer>
-    </Fragment>
+    </>
   );
 };
 
 export default OurParticipantsPage;
+
+export const Head = ({ data: { file }, location }) => (
+  <Seo
+    title="Our Participants"
+    image={file.childImageSharp.og.src}
+    pathname={location.pathname}
+  />
+);
+
+export const query = graphql`
+  query ParticipantsImageQuery {
+    file(relativePath: { eq: "pages/our-participants.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(width: 400, placeholder: BLURRED)
+        og: resize(width: 1200) {
+          src
+        }
+      }
+    }
+  }
+`;

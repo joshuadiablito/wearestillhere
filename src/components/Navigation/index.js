@@ -1,132 +1,87 @@
+import { useEffect, useState } from 'react';
 import { Global, css } from '@emotion/react';
-import React, { useCallback, useState } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
-import Image from 'gatsby-image';
+import { Link, graphql, useStaticQuery } from 'gatsby';
+import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
 import BurgerMenu from '../BurgerMenu';
 
-import { Container, MenuLink, MenuOverlay, MenuA } from './styles';
+import { breakpoints } from '~/utils/styles';
+
+import { Container, Menu, MenuLink } from './styles';
+
+const MENU_ID = 'site-menu';
+
+const links = [
+  { to: '/', label: 'Our Project' },
+  { to: '/our-intention/', label: 'Our Intention' },
+  { to: '/our-team/', label: 'Our Team' },
+  { to: '/our-participants/', label: 'Our Participants' },
+  { to: '/our-details/', label: 'Our Details' },
+];
 
 const Navigation = () => {
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const handleClick = useCallback(() => {
-    setMenuOpen(!isMenuOpen);
-  }, [isMenuOpen]);
-  const closeNavigation = useCallback(() => {
-    setMenuOpen(false);
-  }, []);
-  const {
-    allFile: { nodes },
-  } = useStaticQuery(graphql`
-    query LogoQuery {
-      allFile(filter: { name: { eq: "logo" } }) {
-        nodes {
-          id
-          name
-          absolutePath
-          childImageSharp {
-            small: fixed(height: 68) {
-              ...GatsbyImageSharpFixed
-              originalName
-            }
-            large: fixed(height: 300) {
-              ...GatsbyImageSharpFixed
-              originalName
-            }
-          }
+  const { logo } = useStaticQuery(graphql`
+    query Logo {
+      logo: file(relativePath: { eq: "logo.png" }) {
+        childImageSharp {
+          gatsbyImageData(height: 68, layout: FIXED, placeholder: NONE)
         }
       }
     }
   `);
-  const [logo] = nodes;
+
+  const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
 
   return (
-    <Container>
-      <Global
-        styles={css`
-          #___gatsby {
-            overflow-x: hidden;
-            position: relative;
-          }
-          a {
-            color: #000;
-            font-weight: bold;
-          }
-          a.active {
-            color: #fff;
-            font-weight: bolder;
-          }
-        `}
-      />
-      <a
-        href="/"
+    <Container aria-label="Main">
+      {isMenuOpen && (
+        // Stop the page scrolling behind the full-screen mobile menu.
+        <Global
+          styles={css`
+            @media (max-width: ${breakpoints.m - 1}px) {
+              body {
+                overflow: hidden;
+              }
+            }
+          `}
+        />
+      )}
+      <Link
+        to="/"
         title="We Are Still Here - Photography Exhibition in Bristol, UK"
       >
-        <Image fixed={logo.childImageSharp.small} />
-      </a>
-      <BurgerMenu onClick={handleClick} isMenuOpen={isMenuOpen} />
-      <MenuOverlay isMenuOpen={isMenuOpen}>
-        <li>
-          <MenuLink to="/" activeClassName="active" onClick={closeNavigation}>
-            Our Project
-          </MenuLink>
-        </li>
-        <li>
-          <MenuLink
-            to="/our-intention/"
-            activeClassName="active"
-            onClick={closeNavigation}
-          >
-            Our Intention
-          </MenuLink>
-        </li>
-        <li>
-          <MenuLink
-            to="/our-team/"
-            activeClassName="active"
-            onClick={closeNavigation}
-          >
-            Our Team
-          </MenuLink>
-        </li>
-        <li>
-          <MenuLink
-            to="/our-participants/"
-            activeClassName="active"
-            onClick={closeNavigation}
-          >
-            Our Participants
-          </MenuLink>
-        </li>
-        <li>
-          <MenuA
-            href="http://www.bristolphotofestival.org/we-are-still-here/"
-            activeClassName="active"
-            onClick={closeNavigation}
-            target="_blank"
-          >
-            Our Exhibition
-          </MenuA>
-        </li>
-        {/*<li>
-          <MenuLink
-            to="/our-resources/"
-            activeClassName="active"
-            onClick={closeNavigation}
-          >
-            Our Resources
-          </MenuLink>
-        </li>*/}
-        <li>
-          <MenuLink
-            to="/our-details/"
-            activeClassName="active"
-            onClick={closeNavigation}
-          >
-            Our Details
-          </MenuLink>
-        </li>
-      </MenuOverlay>
+        <GatsbyImage
+          image={getImage(logo)}
+          alt="We Are Still Here"
+          loading="eager"
+        />
+      </Link>
+      <BurgerMenu
+        onClick={() => setMenuOpen((open) => !open)}
+        isMenuOpen={isMenuOpen}
+        controls={MENU_ID}
+      />
+      <Menu id={MENU_ID} isMenuOpen={isMenuOpen}>
+        {links.map(({ to, label }) => (
+          <li key={to}>
+            <MenuLink to={to} activeClassName="active" onClick={closeMenu}>
+              {label}
+            </MenuLink>
+          </li>
+        ))}
+      </Menu>
     </Container>
   );
 };

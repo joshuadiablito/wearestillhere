@@ -1,0 +1,57 @@
+---
+title: 'Emily'
+slug: emily
+audio: /audio/emily.mp3
+mainImage:
+  src: emily.jpg
+  alt: 'Emily laughing with a man and a young boy in a kitchen'
+images:
+  - src: photo-107.jpg
+    alt: 'A young boy lying on a rug next to a basset hound'
+  - src: photo-108.jpg
+    alt: 'A young boy in a Santa hat and Spider-Man jumper beside a Christmas tree'
+  - src: photo-109.jpg
+    alt: 'A selfie of Emily and a toddler in a sun hat, with hills behind them'
+  - src: photo-110.jpg
+    alt: 'Emily laughing in a garden, holding a baby'
+  - src: photo-111.jpg
+    alt: 'A woman in a straw hat and a man holding a baby in a sling'
+---
+
+I am Emily. I am thirty-two. And I live in Bristol with my three-year old son and my long term partner. I have a full-time job. Trying to remember all the things… What makes me me. I don’t know, I’m just a normal person. I am currently furloughed but I do have a full-time job in administration for the transport industry which is… Or the motor trade, should I say sorry. It’s one of those trades that grabs you and you try and get away from and then you never can. Although I love it.
+
+I was diagnosed with HIV in 2016. And my diagnosis was a massive shock, in the beginning. A very very big shock. I was not expecting that at all. And about... I’d say I went on a kind of six months’ worth of just pretending it didn’t happen and it wasn’t there and telling myself I was coping fine and then I realised I really wasn’t coping fine and then got in touch with our local HIV charity, Brigstowe, and, well, haven’t really looked back since. They’ve been amazing.
+
+I would say home to me is where I feel safe. It’s a space that I’ve kind of put my own touch on and it’s also somewhere where my family is. Home is family and happiness and definitely a bit of a comfort blanket.
+
+My home is full of stuff. My home is often a little bit of chaos mixed with love. Chaos usually, definitely toys everywhere most of the time. I have managed to put them away today, kind of, they’re still running around though. Hello Pooh Bear. And, yeah, we’re definitely not, definitely don’t have a minimalist house, I’d say. I once - our last house that we lived - which was for just under a year in Devon, was a beautiful little village in the middle of nowhere, countryside. You looked out of the windows and it was just rolling hills and sheep and silence. But we couldn’t... we weren’t allowed to put anything on the walls so that to me was the saddest house to live in. There was no pictures of family and crazy horror movie posters. I like having posters or at least something that makes me laugh every now and again. Corey Feldman. I was lucky enough to meet the two Coreys while they were still alive. Well, one of them was still alive. Miss you, Corey Haim. It was at a, it was at comic like book convention many years ago. Yeah. It was a Lost Boys reunion. Although Kiefer wasn’t there but the rest of the cast were there. It was cool.
+
+So, when I was diagnosed I was in a house-share… I love, I’ve always loved living in house-shares even though it’s often, you know, it gets too much and you think: ‘I can’t deal with all this mess like all the time.’ But, I loved, I love living with other people and being social and always having other people there to hang out with. But I think after I was diagnosed because I was in a very busy part of Bristol I felt like I couldn’t get away and there was no peace and I really really craved just a quiet space. So in that sense I guess it did change it a little, but home now is a lot different to what home was then.
+
+I was quite closed about my status for quite a while. It wasn’t until after I’d met people at Brigstowe that I started opening up about it and then… And now I basically just tell everyone. But… So, my closest relationships… I don’t think they were massively affected to begin with, purely because I didn’t talk to anyone about it. And then after I decided to tell close family and friends it almost made me realise that, like, how lucky I was to have them there and have these friends and have family that were so supportive and accepting.
+
+Once I started slipping into a depression post-diagnosis, like, the depression was obviously a reaction to the diagnosis but it also was, you know, depression as well, it wasn’t purely because of the diagnosis. Like the diagnosis probably sparked it off and I slowly declined downwards, but… So, when I started feeling really down I’d find myself in some situations where I’d usually be really comfortable, so… I was, I’m a part of a few different groups, drumming groups and also used to go to some gym classes and… So just after diagnosis it almost made me react in the opposite way, so in the beginning I was like: “Yes! I’m still strong, I can still do this and take this on.” And then towards the end of the downward spiral I’d go these places where I’d usually be surrounded by, you know, my peers, my friends, I’d feel so comfortable… I suddenly started feeling like an outsider and… yeah. So I had a bit of a break from my usual groups and things. Which was, which now I realise it was just because I wasn’t talking about it. And after I did talk about and everyone in the groups now knows why I suddenly had to leave and just have a bit of breakaway, they’re… Yeah. they’ve become really supportive too.
+
+I do samba drumming so it was a big group of drums. A big family. But yeah, but things like that were always, that’s… Is something that’s really important to me. It gives life that extra spark. I try to, try to do what I can. We’ve got a little local community here. I mean, it’s not been… I’m surrounded by really lovely neighbours so I’m very lucky. We haven’t had much going on this year, obviously, through a lockdown. Yeah. And it’s something you kind of… You’re not forced to but I think you just naturally fall into that once you become a mum. You just have to start meeting everyone… Meeting local mums, and hang out with mums.
+
+Luckily I haven’t had many negative reactions. I think if I have I’ve just forgotten about it. And I think if I have had any negative it would have been from people I might, I don’t really know so their opinion doesn’t really matter to me anyway. But I’ve definitely got a few positive ones. I say the, the ones that I always feel proudest about is when I’ve told someone about my status and it’s made them think twice and they’ve said: “I didn’t think this could even affect someone like me, I’m going to go and have a test.” And I’ve been like: “Yes!” That’s what I want, that’s, my work is done.
+
+So, those are my favourites. I’d say one of the very first people I told was my, now long-term, partner and he, when he first heard, said that: “It doesn’t, it doesn’t change who you are.” Which I thought: ‘Oh thanks, that’s nice.’ And then he went a little bit quiet which I totally expected and at this point I’d prepared myself to just accept that I can’t control what he then does. So while he was being quiet he had actually gone to the, I think it was a sexual health clinic or his GP possibly and asked them about HIV. And that was just, you know, above and beyond what I’d expect anyone to ever do, so… Yeah. Well done, sir. He’s a keeper.
+
+I’ve had plenty of other, plenty of others but… Trying to think, trying to think. I’ve told hundreds of people, so I can’t remember... It all becomes a blur in the end. I’ve heard some terrible stories and I can’t believe people are like this. But I’m very very very lucky.
+
+I think safe space isn’t just a physical space. It’s definitely like a mindset, ‘cause sometimes, sometimes, like for instance, I love being at home but I also get really bad cabin fever. I have to, I have to get out. I’m quite lucky because there’s quite a few nice… I guess Bristol in itself has got quite a lot of nice green spaces. So yeah, I think safe space starts from your own head. I guess safe space follows you around wherever you go, you just gotta, you just gotta remember that.
+
+I think most people would know what it feels like to think: ‘Oh I’m fed up and I just want to get away from here.’ But at the end of the day, you’re still you…
+
+I’m a strange individual. I’m definitely very smiley. I’m just, I think I’m just smiley and happy and weird. Mainly. Smiley, happy, weird… I definitely, I think I’ve become stranger since having a child because I’m more outwardly strange now, whereas before I’d tend to… I mean, I thought I kept a lot of my like strange noises and thoughts to myself but actually now I think about it I don’t think I did because everywhere that I’ve ever worked people always either called me a clanger or ‘there’s the crazy cat-lady that’s always miaowing’. ‘Cause I’m often making different noises. But I think I do it without realising. Sometimes.
+
+I like to think of me being a little bit wonky. But then I like people’s wonky. People are too obsessed with being, like, perfect, and you know, just, dunno, my boring… And everything people think is a flaw to them I always appreciate. I like people’s strange quirks.
+
+I guess the only other thing I’d add would be about people’s reaction in general… So, usually when I’ve told like close friends and family and my peers about my status it’s generally a positive reaction but I think the general public, or general people, would, would often… What am I trying to get at? They often don’t really have a good thing to say. And I think general people can be quite judgemental. And myself, for myself, I don’t really often, you know, what other people say, you know, to me if people have to say something or be negative about something then that’s what they have to do, you know. Thanks for your help but carry on, it’s not going to affect my day. And I think a lot of people these days just, I dunno… I almost feel like they’re obsessed with… I feel like I’m part of a blame culture and they’re obsessed with just letting everyone else know that they’re absolute saints and we live in a nation of virgins who all wear condoms every time they have sex, so… I think to, to, to people that aren’t in the HIV-community, to… No, I won’t say that. Just shut up! No. Just, I dunno, maybe, if you’re not going to be helpful and you don’t want to help our future generations of people then, then just go and find something else to whinge about, you know.
+
+We’re not all perfect. And flipping no-one’s perfect. But for some reason everyone thinks they’re better.
+
+This is the thing with the general public… I think most of the people who go out of their way to try and set other people straight and say: “Well, y’know, you know there’s risks, you should have thought about it...” You know, are the type of people who I don’t think we’re ever going to change the opinions of. They’ve got their own opinions for everything so we’re just going to have to accept that and try and get to the people who, you know, we might change the minds of or we might educate them about…
+
+So, I’ve seen quite a few different, like, AIDS-related documentaries and films and most of the time I’m just like: “Ugh, let’s turn it off.” It’s too much all this, trying to spread the flipping wrong message. I’m getting the wrong idea with these things, you know. But, I don’t know, I can imagine reviews for ‘It’s A Sin’ being kind of 50/50 of, you know, look how far we’ve come that AIDS doesn’t really exist in the UK anymore and, obviously, there’s going to be the flip-side, there’s going to be homophobic reactions, you know…

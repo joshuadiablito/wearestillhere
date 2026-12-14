@@ -1,28 +1,23 @@
-import React, { useContext } from 'react';
-import { Link, useStaticQuery, graphql } from 'gatsby';
-
-import { Title } from '~/utils/styles';
-
-import StoreContext from '../../context/StoreContext';
-import { Img } from '../../utils/styles';
+import { Link, graphql, useStaticQuery } from 'gatsby';
+import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
 import { Grid, StoryTile, TitleBlock } from './styles';
 
 const StoryTiles = () => {
-  const {
-    store: { stories },
-  } = useContext(StoreContext);
-
-  const {
-    allImageSharp: { edges },
-  } = useStaticQuery(graphql`
-    query images {
-      allImageSharp {
-        edges {
-          node {
-            fluid(maxWidth: 300) {
-              ...GatsbyImageSharpFluid
-              originalName
+  const { allMarkdownRemark } = useStaticQuery(graphql`
+    query StoryTiles {
+      allMarkdownRemark(sort: { frontmatter: { slug: ASC } }) {
+        nodes {
+          id
+          frontmatter {
+            slug
+            title
+            mainImage {
+              image {
+                childImageSharp {
+                  gatsbyImageData(width: 300, placeholder: BLURRED)
+                }
+              }
             }
           }
         }
@@ -32,30 +27,15 @@ const StoryTiles = () => {
 
   return (
     <Grid>
-      {stories &&
-        stories.map(({ id, href, title, mainImage, shortDescription }) => {
-          const [image] = edges.filter(
-            ({ node }) => node.fluid.originalName === mainImage
-          );
-
-          return (
-            <StoryTile key={id}>
-              <Link
-                to={`/story/${href}`}
-                style={{ textDecoration: 'none', color: 'black' }}
-              >
-                <Img
-                  fluid={image.node.fluid}
-                  imgStyle={{
-                    objectFit: 'cover',
-                    objectPosition: '50% 50%',
-                  }}
-                />
-                <TitleBlock>{title}</TitleBlock>
-              </Link>
-            </StoryTile>
-          );
-        })}
+      {allMarkdownRemark.nodes.map(({ id, frontmatter }) => (
+        <StoryTile key={id}>
+          <Link to={`/story/${frontmatter.slug}/`}>
+            {/* The title below names the link, so the image is decorative. */}
+            <GatsbyImage image={getImage(frontmatter.mainImage.image)} alt="" />
+            <TitleBlock>{frontmatter.title}</TitleBlock>
+          </Link>
+        </StoryTile>
+      ))}
     </Grid>
   );
 };

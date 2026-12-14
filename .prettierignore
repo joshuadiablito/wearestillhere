@@ -1,0 +1,5 @@
+.cache/
+public/
+static/
+temp/
+package-lock.json

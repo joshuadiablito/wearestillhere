@@ -1,5 +1,3 @@
-import React from 'react';
-import Image from 'gatsby-image';
 import styled from '@emotion/styled';
 import { Global, css } from '@emotion/react';
 
@@ -10,17 +8,28 @@ export const breakpoints = {
   xl: 1200,
 };
 
-export const GlobalStyle = props => (
+export const GlobalStyle = () => (
   <Global
-    {...props}
     styles={css`
       body {
         margin: 0;
-        font-family: 'Arimo', 'Montserrat', sans-serif;
+        font-family: 'Arimo', sans-serif;
       }
       html {
-        -ms-text-size-adjust: 100%;
         -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      #___gatsby {
+        overflow-x: hidden;
+        position: relative;
+      }
+      a {
+        color: #000;
+        font-weight: bold;
+      }
+      a.active {
+        color: #fff;
+        font-weight: bolder;
       }
     `}
   />
@@ -28,12 +37,6 @@ export const GlobalStyle = props => (
 
 export const Title = styled.h1`
   margin: 0 0 12px;
-`;
-
-export const Img = styled(Image)`
-  max-width: 100 %;
-  margin: 0;
-  padding: 0;
 `;
 
 export const Container = styled.div`
@@ -44,7 +47,6 @@ export const Container = styled.div`
 export const TwoColumnGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 2rem 1fr;
-  grid-template-rows: 1auto;
   grid-template-areas: 'left . right';
 
   @media (max-width: ${breakpoints.s}px) {
@@ -60,16 +62,20 @@ export const GridRight = styled.div`
   grid-area: right;
 `;
 
-export const Block = styled.div`
-  display: block;
-  height: 12px;
-  width: 100%;
-  content: '';
-`;
-export const MainContent = styled.main`
+export const MainContent = styled.article`
   margin-bottom: 40px;
 
   @media (max-width: ${breakpoints.l}px) {
     margin-bottom: 20px;
   }
+`;
+
+export const ProjectInfo = styled.p`
+  font-size: 0.9rem;
+  padding: 0;
+  margin: 0 0 12px;
+`;
+
+export const ImageContainer = styled.div`
+  max-width: 400px;
 `;

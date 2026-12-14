@@ -17,18 +17,18 @@ export const StoryTile = styled.div`
   display: flex;
   flex-direction: column;
   padding-bottom: 12px;
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
 `;
 
 export const TitleBlock = styled.span`
   display: block;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1rem;
   text-align: center;
   width: 100%;
   padding-top: 12px;
-`;
-
-export const ShortDescription = styled.span`
-  font-size: 1rem;
-  font-weight: 0;
 `;

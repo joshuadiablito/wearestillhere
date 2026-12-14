@@ -1,21 +1,9 @@
-import React, { Fragment } from 'react';
-import loadable from '@loadable/component';
-
-import SEO from '~/components/seo';
-import { Title } from '~/utils/styles';
-import { ProjectInfo } from '../templates/StoryPage/styles';
-import StoryTilesLoader from '../components/StoryTilesLoader';
-
-const StoryTiles = loadable(() => import('../components/StoryTiles'), {
-  fallback: <StoryTilesLoader />,
-});
+import StoryTiles from '~/components/StoryTiles';
+import Seo from '~/components/Seo';
+import { ProjectInfo, Title } from '~/utils/styles';
 
 const IndexPage = () => (
-  <Fragment>
-    <SEO
-      title="Our Project"
-      keywords={['photography', 'exhibition', 'HIV', 'Bristol']}
-    />
+  <>
     <Title>Our Project</Title>
     <ProjectInfo>
       Our project aims to show the world how the HIV/AIDS community curates
@@ -31,7 +19,11 @@ const IndexPage = () => (
       candidly about their lived experiences with the virus known as HIV.
     </ProjectInfo>
     <StoryTiles />
-  </Fragment>
+  </>
 );
 
 export default IndexPage;
+
+export const Head = ({ location }) => (
+  <Seo title="Our Project" pathname={location.pathname} />
+);
